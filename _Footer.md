@@ -5,8 +5,8 @@
 HypeLink 프로젝트는 Spring Boot 백엔드와 Vue.js 프론트엔드로 구성된 웹 애플리케이션입니다. 본 문서는 GitHub Webhook을 통해 트리거되는 Jenkins 기반 CI/CD 파이프라인과 Kubernetes Blue-Green 배포 전략을 설명합니다.
 
 ### 주요 기술 스택
-- **Backend**: Spring Boot, Gradle 8.9, JDK 17
-- **Frontend**: Vue.js, Node.js 22.17.1
+- **Backend**: Spring Boot, Gradle, JDK 17
+- **Frontend**: Vue.js, Node.js
 - **CI/CD**: Jenkins (Kubernetes 내 실행), Kaniko
 - **Container Registry**: Docker Hub
 - **Orchestration**: Kubernetes (온프레미스)
@@ -36,8 +36,19 @@ Kubernetes 클러스터 구축 및 설정은 Ansible을 활용하여 자동화�
 
 ### 3.1 전체 플로우 다이어그램
 
-GitHub (Push) → Webhook → Jenkins → Build → Kaniko → Docker Hub → K8S Blue-Green → Discord
+```mermaid
+graph LR
+    A[GitHub Push] --> B[Webhook]
+    B --> C[Jenkins]
+    C --> D[Build]
+    D --> E[Kaniko]
+    E --> F[Docker Hub]
+    F --> G[K8S Blue-Green]
+    G --> H[Discord]
+```
 
+> **참고**: GitHub Wiki가 Mermaid를 지원하지 않는 경우, 위 다이어그램은 다음과 같이 표현됩니다:  
+> `GitHub Push → Webhook → Jenkins → Build → Kaniko → Docker Hub → K8S Blue-Green → Discord`
 
 ### 3.2 파이프라인 개요
 
@@ -152,26 +163,19 @@ Kubernetes는 이러한 Health Check를 통해 Pod의 상태를 지속적으로 
 #### Stage 1: Checkout
 - GitHub 레포지토리에서 main 브랜치 코드 체크아웃
 
-#### Stage 2: Check File Structure
-- 빌드 전 파일 구조 확인 (디버깅 목적)
-- Workspace, build/libs, Dockerfile 등 주요 경로 확인
-
-#### Stage 3: Gradle Build
+#### Stage 2: Gradle Build
 - `./gradlew clean bootJar` 명령으로 Spring Boot JAR 파일 생성
 - 빌드된 JAR 파일은 `build/libs/` 디렉토리에 저장
 
-#### Stage 4: Kaniko Build & Push
+#### Stage 3: Kaniko Build & Push
 - Kaniko를 사용하여 Docker 이미지 빌드
 - Docker Hub에 이미지 푸시 (빌드 번호 태그 + latest 태그)
 
-#### Stage 5: Deploy to Kubernetes
+#### Stage 4: Deploy to Kubernetes
 - SSH를 통해 K8S 마스터 노드 접속
 - Blue-Green 배포 스크립트 실행
 - 배포 완료 대기 (`kubectl rollout status`)
 - 트래픽 전환 및 이전 버전 스케일 다운
-
-#### Stage 6: Result
-- 배포 완료 메시지 출력
 
 ### 5.2 Post Actions
 
@@ -199,7 +203,6 @@ Kubernetes는 이러한 Health Check를 통해 Pod의 상태를 지속적으로 
 
 #### Stage 3: Build & Push Docker Image with Kaniko
 - Kaniko를 사용하여 Docker 이미지 빌드
-- Context: `${WORKSPACE}/hperlinkMain`
 - Docker Hub에 이미지 푸시
 
 #### Stage 4: Deploy to Kubernetes
@@ -313,14 +316,12 @@ Kubernetes는 이러한 Health Check를 통해 Pod의 상태를 지속적으로 
 
 ## 9. 참고 자료
 
-### GitHub 레포지토리
-- **Backend**: https://github.com/beyond-sw-camp/be17-fin-MeshX-HypeLink-BE
-- **Frontend**: https://github.com/beyond-sw-camp/be17-fin-MeshX-HypeLink-FE
-- **CI/CD 설정 파일**: 각 레포지토리의 `cicd/` 디렉토리 참고
-
 ### 관련 문서
 - [[Jenkins 공식 문서](https://www.jenkins.io/doc/)](https://www.jenkins.io/doc/)
 - [[Kaniko 공식 문서](https://github.com/GoogleContainerTools/kaniko)](https://github.com/GoogleContainerTools/kaniko)
 - [[Kubernetes Blue-Green 배포](https://kubernetes.io/blog/2018/04/30/zero-downtime-deployment-kubernetes-jenkins/)](https://kubernetes.io/blog/2018/04/30/zero-downtime-deployment-kubernetes-jenkins/)
+
+### CI/CD 설정 파일
+각 GitHub 레포지토리의 `cicd/` 디렉토리를 참고하세요.
 
 ---
