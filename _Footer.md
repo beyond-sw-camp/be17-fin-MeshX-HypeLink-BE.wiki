@@ -47,9 +47,6 @@ graph LR
     G --> H[Discord]
 ```
 
-> **참고**: GitHub Wiki가 Mermaid를 지원하지 않는 경우, 위 다이어그램은 다음과 같이 표현됩니다:  
-> `GitHub Push → Webhook → Jenkins → Build → Kaniko → Docker Hub → K8S Blue-Green → Discord`
-
 ### 3.2 파이프라인 개요
 
 1. **트리거**: 개발자가 GitHub main 브랜치로 코드를 Push 또는 Merge
