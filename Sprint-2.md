@@ -50,46 +50,29 @@
 
 ### 🏗️ 아키텍처 변화
 
-**Before (Sprint 1):**
-```mermaid
-graph TD
-    Client[Client] --> Monolith[Monolith Application<br/>Auth, POS, Item, Notice, Chat]
-    Monolith --> DB[(MariaDB)]
-```
+#### 모놀리식 아키텍처 (Sprint 1)
 
-**After (Sprint 2):**
-```mermaid
-graph LR
-    Client --> Gateway[API Gateway]
+<img width="1080" height="720" alt="모놀리식 시스템 아키텍처" src="https://github.com/user-attachments/assets/f45a3feb-f92c-497f-b6b2-1b32cf8f1ea8" />
+[기존 아키텍처 이미지]
 
-    subgraph "Microservices"
-        direction TB
-        Auth[api-auth]
-        Item[api-item]
-        Direct[api-direct]
-        Notice[api-notice]
-    end
+**문제점:**
+- 위 다이어그램처럼, 모든 기능(인증, 결제, 상품, 채팅 등)이 하나의 거대한 애플리케이션 안에서 동작했습니다.
+- 데이터베이스 또한 단일 DB(MariaDB)를 공유하여, 특정 기능의 DB 부하가 전체 시스템에 직접적인 영향을 미쳤습니다.
+- 이 구조는 초기 개발에는 용이했지만, 트래픽이 증가하면서 장애 전파, 성능 병목, 느린 배포 등 여러 한계점을 드러냈습니다.
 
-    Gateway --> Auth
-    Gateway --> Item
-    Gateway --> Direct
-    Gateway --> Notice
-    
-    Auth --> Infra[Kafka + Redis + MariaDB]
-    Item --> Infra
-    Direct --> Infra
-    Notice --> Infra
+#### 마이크로서비스 아키텍처 (Sprint 2)
 
-    subgraph "Service Discovery"
-        Eureka[Eureka Server]
-    end
+<img width="1080" height="720" alt="MSA 시스템 아키텍처 " src="https://github.com/user-attachments/assets/3e502cfc-caa7-4c99-878c-5970361694ec" />
+[변경 후 아키텍처 이미지]
 
-    Gateway -.-> Eureka
-    Auth -.-> Eureka
-    Item -.-> Eureka
-    Direct -.-> Eureka
-    Notice -.-> Eureka
-```
+**주요 변경점 및 도입 효과:**
+1.  **서비스 분리 (MSA)**: 인증, 상품, 결제(Direct) 등 핵심 기능들을 독립된 마이크로서비스로 분리했습니다. 이를 통해 서비스별 독립적인 개발, 배포, 확장이 가능해졌고, 장애가 발생하더라도 해당 서비스에만 영향이 국한되어 전체 시스템의 안정성이 크게 향상되었습니다.
+2.  **API 게이트웨이 도입**: 외부의 모든 요청을 받는 단일 진입점으로 API Gateway를 구성했습니다. 게이트웨이는 인증/인가, 로깅 등 공통 기능을 처리하고, Eureka와 연동하여 각 마이크로서비스로 요청을 동적으로 라우팅합니다.
+3.  **인프라 다각화**:
+    -   **Kafka**: 결제, 주문 등 시간이 걸리는 작업을 비동기 메시지로 처리하여 시스템 응답 속도를 개선하고 서비스 간 결합도를 낮췄습니다.
+    -   **Redis**: 분산 락을 통해 동시성 문제를 해결하고, JWT 토큰 캐싱으로 인증 성능을 향상시켰습니다.
+    -   **MariaDB**: 각 서비스는 이제 논리적으로 분리된 자신만의 데이터베이스를 소유하여 데이터 종속성을 제거했습니다. (물리적으로는 같은 DB 인스턴스를 사용할 수 있음)
+4.  **서비스 디스커버리 (Eureka)**: 모든 서비스가 Eureka 서버에 자신을 등록하고, 다른 서비스를 호출할 때 실제 IP 주소가 아닌 서비스 이름으로 유연하게 호출할 수 있는 환경을 구축했습니다.
 
 ### 2.1. MSA (Microservice Architecture)
 
