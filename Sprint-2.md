@@ -1,4 +1,4 @@
-# Sprint 2 회고: 모놀리식에서 MSA로의 전환
+# Sprint 2 : 모놀리식에서 MSA로의 전환
 
 > **2차 스프린트 목표**: 1차 스프린트에서 구축한 모놀리식 아키텍처의 한계를 극복하고, 확장 가능하며 안정적인 시스템을 구축한다.
 
@@ -71,11 +71,11 @@ graph TD
     Direct --> Infra
     Notice --> Infra
 
-    Auth -> Eureka[Eureka Server]
-    Item -> Eureka
-    Direct -> Eureka
-    Notice -> Eureka
-    Gateway -> Eureka
+    Auth -.-> Eureka[Eureka Server]
+    Item -.-> Eureka
+    Direct -.-> Eureka
+    Notice -.-> Eureka
+    Gateway -.-> Eureka
 ```
 
 ### 2.1. MSA (Microservice Architecture)
