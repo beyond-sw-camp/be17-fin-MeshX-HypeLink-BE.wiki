@@ -59,23 +59,36 @@ graph TD
 
 **After (Sprint 2):**
 ```mermaid
-graph TD
-    Client[Client] --> Gateway[API Gateway]
-    Gateway --> Auth[api-auth]
-    Gateway --> Item[api-item]
-    Gateway --> Direct[api-direct]
-    Gateway --> Notice[api-notice]
+graph LR
+    Client --> Gateway[API Gateway]
 
+    subgraph "Microservices"
+        direction TB
+        Auth[api-auth]
+        Item[api-item]
+        Direct[api-direct]
+        Notice[api-notice]
+    end
+
+    Gateway --> Auth
+    Gateway --> Item
+    Gateway --> Direct
+    Gateway --> Notice
+    
     Auth --> Infra[Kafka + Redis + MariaDB]
     Item --> Infra
     Direct --> Infra
     Notice --> Infra
 
-    Auth -.-> Eureka[Eureka Server]
+    subgraph "Service Discovery"
+        Eureka[Eureka Server]
+    end
+
+    Gateway -.-> Eureka
+    Auth -.-> Eureka
     Item -.-> Eureka
     Direct -.-> Eureka
     Notice -.-> Eureka
-    Gateway -.-> Eureka
 ```
 
 ### 2.1. MSA (Microservice Architecture)
