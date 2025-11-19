@@ -52,8 +52,12 @@
 
 #### 모놀리식 아키텍처 (Sprint 1)
 
-<img width="1080" height="720" alt="모놀리식 시스템 아키텍처" src="https://github.com/user-attachments/assets/f45a3feb-f92c-497f-b6b2-1b32cf8f1ea8" />
+<img width="875" height="540" alt="모놀리식 시스템 아키텍처" src="https://github.com/user-attachments/assets/f45a3feb-f92c-497f-b6b2-1b32cf8f1ea8" />
+
+
 [기존 아키텍처 이미지]
+
+
 
 **문제점:**
 - 위 다이어그램처럼, 모든 기능(인증, 결제, 상품, 채팅 등)이 하나의 거대한 애플리케이션 안에서 동작했습니다.
@@ -62,8 +66,13 @@
 
 #### 마이크로서비스 아키텍처 (Sprint 2)
 
-<img width="1080" height="720" alt="MSA 시스템 아키텍처 " src="https://github.com/user-attachments/assets/3e502cfc-caa7-4c99-878c-5970361694ec" />
+<img width="900" height="720" alt="MSA 시스템 아키텍처 " src="https://github.com/user-attachments/assets/3e502cfc-caa7-4c99-878c-5970361694ec" />
+
+
 [변경 후 아키텍처 이미지]
+
+
+
 
 **주요 변경점 및 도입 효과:**
 1.  **서비스 분리 (MSA)**: 인증, 상품, 결제(Direct) 등 핵심 기능들을 독립된 마이크로서비스로 분리했습니다. 이를 통해 서비스별 독립적인 개발, 배포, 확장이 가능해졌고, 장애가 발생하더라도 해당 서비스에만 영향이 국한되어 전체 시스템의 안정성이 크게 향상되었습니다.
