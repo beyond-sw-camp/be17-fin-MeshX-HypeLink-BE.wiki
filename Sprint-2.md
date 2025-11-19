@@ -211,22 +211,28 @@ sequenceDiagram
     participant Kafka
     participant monolith
 
-    Client->>+api-auth: 1. 회원가입 요청
+    Client->>api-auth: 1. 회원가입 요청
+    activate api-auth
     api-auth->>api-auth: 로컬 DB에 회원 저장
     api-auth->>Kafka: 2. 'member-registered' 이벤트 발행
+    api-auth-->>Client: (비동기 처리 시작)
+    deactivate api-auth
 
     Kafka->>monolith: 3. 이벤트 전달
+    activate monolith
+    monolith->>monolith: 회원 정보 동기화 시도
     
     alt 동기화 성공 시
         monolith->>Kafka: 4. 'sync-success' 이벤트 발행
-        note right of api-auth: 동기화 성공 확인 (별도 로직)
-        api-auth->>-Client: 회원가입 성공 응답
     else 동기화 실패 시
         monolith->>Kafka: 4. 'sync-failed' 이벤트 발행
-        Kafka->>api-auth: 5. 실패 이벤트 수신
-        api-auth->>api-auth: 6. [보상 트랜잭션] 저장했던 회원 삭제
-        api-auth-->>-Client: 회원가입 실패 응답
     end
+    deactivate monolith
+
+    Kafka->>api-auth: 5. 동기화 결과 이벤트 수신
+    activate api-auth
+    note over api-auth: 성공 시: 처리 없음<br/>실패 시: 보상 트랜잭션 실행
+    deactivate api-auth
 ```
 
 **구현 내용:**
