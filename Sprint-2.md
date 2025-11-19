@@ -71,11 +71,11 @@ graph TD
     Direct --> Infra
     Notice --> Infra
 
-    Auth -.서비스 디스커버리.-> Eureka[Eureka Server]
-    Item -.서비스 디스커버리.-> Eureka
-    Direct -.서비스 디스커버리.-> Eureka
-    Notice -.서비스 디스커버리.-> Eureka
-    Gateway -.서비스 디스커버리.-> Eureka
+    Auth -> Eureka[Eureka Server]
+    Item -> Eureka
+    Direct -> Eureka
+    Notice -> Eureka
+    Gateway -> Eureka
 ```
 
 ### 2.1. MSA (Microservice Architecture)
