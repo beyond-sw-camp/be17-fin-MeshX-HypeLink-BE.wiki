@@ -52,7 +52,7 @@
 
 #### 모놀리식 아키텍처 (Sprint 1)
 
-<img width="875" height="540" alt="모놀리식 시스템 아키텍처" src="https://github.com/user-attachments/assets/f45a3feb-f92c-497f-b6b2-1b32cf8f1ea8" />
+<img width="875" height="540" alt="기존 시스템 아키텍처" src="https://github.com/user-attachments/assets/f7177b31-4dad-43d0-9ce9-ef128bac344d" />
 
 
 [기존 아키텍처 이미지]
@@ -66,7 +66,7 @@
 
 #### 마이크로서비스 아키텍처 (Sprint 2)
 
-<img width="900" height="720" alt="MSA 시스템 아키텍처 " src="https://github.com/user-attachments/assets/3e502cfc-caa7-4c99-878c-5970361694ec" />
+<img width="900" height="720" alt="MSA 시스템 아키텍처" src="https://github.com/user-attachments/assets/22984fa5-7bd3-4d42-94ad-a7dd25fdd8ef" />
 
 
 [변경 후 아키텍처 이미지]
